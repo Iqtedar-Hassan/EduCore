@@ -1,0 +1,143 @@
+/* EduCore Professional Design System */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #4361ee;
+    --sidebar-bg: #1e1e2d;
+    --main-bg: #f5f7fa;
+    --glass: rgba(255, 255, 255, 0.92);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    background-color: var(--main-bg);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+}
+
+/* ── Sidebar ──────────────────────────────────── */
+.sidebar {
+    width: 260px;
+    min-height: 100vh;
+    height: 100%;
+    background: var(--sidebar-bg);
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    padding: 2rem 1rem;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.sidebar h2 {
+    color: var(--primary);
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 2rem;
+}
+
+.nav-link {
+    color: #a2a3b7;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 0.3rem;
+    transition: 0.2s;
+    display: block;
+    text-decoration: none;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+    border-left: 4px solid var(--primary);
+    padding-left: calc(1rem - 4px);
+}
+
+/* ── Main Content ─────────────────────────────── */
+.main-content {
+    margin-left: 260px;
+    padding: 2rem;
+    min-height: 100vh;
+}
+
+/* ── Glass Card ───────────────────────────────── */
+.glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    margin-bottom: 0;
+}
+
+/* ── Stat Cards ───────────────────────────────── */
+.stat-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+}
+
+.stat-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+/* Modals use inline styles directly in each component — no CSS overrides needed */
+
+/* ── Soft Color Utilities ─────────────────────── */
+.bg-primary-soft { background-color: rgba(67, 97, 238, 0.1) !important; }
+.bg-success-soft { background-color: rgba(16, 185, 129, 0.1) !important; }
+.bg-danger-soft  { background-color: rgba(239, 68, 68, 0.1) !important; }
+.bg-warning-soft { background-color: rgba(245, 158, 11, 0.1) !important; }
+.bg-info-soft    { background-color: rgba(14, 165, 233, 0.1) !important; }
+.bg-secondary-soft { background-color: rgba(100,100,100,0.1) !important; }
+
+.text-gradient {
+    background: linear-gradient(135deg, var(--primary), #7209b7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ── Login Page ───────────────────────────────── */
+.login-container {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sidebar-bg);
+}
+
+.login-card {
+    width: 420px;
+    background: white;
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+/* ── Tables ───────────────────────────────────── */
+.table { font-size: 0.9rem; }
+.table thead th { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ── Alerts ───────────────────────────────────── */
+.alert { border-radius: 12px; border: none; font-size: 0.9rem; }
+
+/* ── Progress bars ────────────────────────────── */
+.progress { border-radius: 10px; }
+.progress-bar { border-radius: 10px; }
+
+/* ── Buttons ──────────────────────────────────── */
+.btn { border-radius: 10px; font-weight: 500; }
+.btn-sm { border-radius: 7px; }
