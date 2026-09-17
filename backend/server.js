@@ -10,6 +10,10 @@ const app = express();
 app.use(cors());
 app.use(bodyParser.json());
 
+db.query("SELECT 1")
+    .then(() => console.log("✅ MySQL connected"))
+    .catch(err => console.error("❌ MySQL failed:", err));
+
 // ─── ROLE MIDDLEWARE ──────────────────────────────────────────────────────────
 const checkRole = (roles) => (req, res, next) => {
     const roleId = parseInt(req.headers['role-id']);
