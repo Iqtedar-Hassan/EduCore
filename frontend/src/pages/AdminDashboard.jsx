@@ -47,7 +47,7 @@ const AdminDashboard = () => {
             <div className="row g-4 mb-4">
                 {statCards.map((card, i) => (
                     <div className="col-md-3" key={i}>
-                        <Link to={card.link} style={{textDecoration:'none'}}>
+                        <Link to={card.link} style={{ textDecoration: 'none' }}>
                             <div className={`glass-card stat-card border-start border-4 border-${card.color} h-100`}>
                                 <div>
                                     <div className={`text-${card.color} small fw-bold text-uppercase`}>{card.label}</div>
@@ -87,10 +87,10 @@ const AdminDashboard = () => {
                                     <span className="fw-bold">{d.dept_name}</span>
                                     <span className="text-muted">{d.student_count} students</span>
                                 </div>
-                                <div className="progress" style={{height: '10px'}}>
+                                <div className="progress" style={{ height: '10px' }}>
                                     <div
                                         className="progress-bar bg-primary"
-                                        style={{width: `${(d.student_count / maxCount) * 100}%`, borderRadius:'5px'}}
+                                        style={{ width: `${(d.student_count / maxCount) * 100}%`, borderRadius: '5px' }}
                                     ></div>
                                 </div>
                             </div>

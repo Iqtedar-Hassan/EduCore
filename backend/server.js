@@ -1,7 +1,10 @@
 const express = require('express');
 const cors = require('cors');
 const bodyParser = require('body-parser');
+
+require("dotenv").config();
 const db = require('./db');
+
 
 const app = express();
 app.use(cors());
@@ -105,9 +108,9 @@ app.delete('/api/departments/:id', checkRole([1]), async (req, res) => {
     try {
         const id = req.params.id;
         // 1. Check for dependencies first to give a nice error message
-        const [[{count: sCount}]] = await db.query('SELECT COUNT(*) as count FROM students WHERE dept_id=?', [id]);
-        const [[{count: tCount}]] = await db.query('SELECT COUNT(*) as count FROM teachers WHERE dept_id=?', [id]);
-        const [[{count: cCount}]] = await db.query('SELECT COUNT(*) as count FROM courses WHERE dept_id=?', [id]);
+        const [[{ count: sCount }]] = await db.query('SELECT COUNT(*) as count FROM students WHERE dept_id=?', [id]);
+        const [[{ count: tCount }]] = await db.query('SELECT COUNT(*) as count FROM teachers WHERE dept_id=?', [id]);
+        const [[{ count: cCount }]] = await db.query('SELECT COUNT(*) as count FROM courses WHERE dept_id=?', [id]);
 
         if (sCount > 0 || tCount > 0 || cCount > 0) {
             let msg = 'Cannot delete department: It still has ';
@@ -777,5 +780,8 @@ app.get('/api/student/profile/:userId', checkRole([3]), async (req, res) => {
     }
 });
 
-const PORT = 5000;
-app.listen(PORT, () => console.log(`✅ EduCore Backend running on port ${PORT}`));
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+    console.log(`✅ EduCore Backend running on port ${PORT}`);
+});

@@ -3,9 +3,7 @@
 -- DATABASE: acadex_db 
 -- ========================================================
 
-DROP DATABASE IF EXISTS acadex_db;
-CREATE DATABASE acadex_db;
-USE acadex_db;
+USE railway;
 
 -- 1. ROLES & USERS (Security & Authentication)
 CREATE TABLE roles (
